@@ -1,0 +1,58 @@
+/* alles passt genau auf einen bildschirm, nichts scrollt */
+html, body { height: 100%; }
+:root { --jens: 42vw; } /* breite von jens maul, der spargel kriegt den rest */
+body { margin: 0; overflow: hidden; display: flex; flex-direction: column; background: url(bilder/hintergrund.jpg); font-family: "Times New Roman", Times, serif; }
+
+#ticker { background: blue; color: yellow; font-size: 6vh; line-height: 1.3; white-space: pre; overflow: hidden; }
+#ticker div { width: max-content; animation: ticker linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* schriftzug laeuft oben ueber dem spargel hin und her, videos kleben unten */
+#oben { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; }
+#laeufer { width: max-content; animation: laufen 9s linear infinite alternate; }
+@keyframes laufen { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100%)); } }
+#oben h1 { font-size: min(8vw, 14vh); margin: 0; }
+
+/* klappanzeige links, direkt ueber jens maul. so breit wie jens und so hoch, dass links und rechts oben buendig sind */
+#countdown { position: fixed; left: 0; bottom: calc(var(--jens) * 9 / 16); background: #222; color: white; padding: .3em .4em; font: calc(var(--jens) / 14.8) Arial, Helvetica, sans-serif; width: var(--jens); height: calc((100vw - 2 * var(--jens)) * 9 / 16); box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: .35em; }
+#countdown .titel { align-self: center; font-size: .6em; width: min-content; text-align: right; }
+#countdown .gruppe { text-align: center; }
+#countdown small { display: block; font-size: .35em; margin-top: .4em; }
+.ziffer { display: inline-block; position: relative; width: .8em; height: 1.3em; margin: 0 .03em; font-weight: bold; perspective: 4em; }
+.ziffer div { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; background: black; backface-visibility: hidden; }
+.ziffer span { position: absolute; left: 0; width: 100%; height: 200%; line-height: 1.3em; text-align: center; }
+.ziffer .o { top: 0; border-bottom: 1px solid #555; box-sizing: border-box; transform-origin: bottom; }
+.ziffer .o span { height: 1.3em; }
+.ziffer .u { bottom: 0; transform-origin: top; }
+.ziffer .u span { bottom: 0; }
+.ziffer .o.klapp { animation: klappweg .25s ease-in forwards; }
+.ziffer .u.klapp { transform: rotateX(90deg); animation: klappzu .25s .25s ease-out forwards; }
+@keyframes klappweg { to { transform: rotateX(-90deg); } }
+@keyframes klappzu { to { transform: rotateX(0); } }
+
+#videos { display: flex; align-items: flex-end; }
+#videos > div:first-child { width: var(--jens); }
+#videos > div { width: calc(100vw - var(--jens)); aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: black; }
+#videos video { width: 100%; height: 100%; display: block; }
+/* player ist oben und unten 200px zu hoch, da landet das youtube zeug (titel, knoepfe) und wird abgeschnitten */
+#videos iframe { position: absolute; left: 0; top: -200px; width: 100%; height: calc(100% + 400px); border: 0; opacity: 0; }
+#videos iframe.an { opacity: 1; }
+
+#billie { position: fixed; right: 1vw; bottom: -4vh; display: flex; align-items: flex-start; transform: translateX(110%) rotate(25deg); transform-origin: bottom right; transition: transform 1s; visibility: hidden; }
+#billie.da { transform: rotate(-4deg); visibility: visible; }
+#billie:not(.da) { transition: transform 1s, visibility 0s 1s; }
+#billie img { height: 52vh; }
+#blase { width: 24vw; background: #ffffcc; border: 2px solid black; border-radius: 10px; padding: 1vw; font: 1.6vw Tahoma, Arial, sans-serif; transform: rotate(4deg); }
+#blase button { display: block; background: none; border: 0; padding: .4vw 0 0; font: inherit; color: #00c; }
+
+.wordart { font-family: Impact, "Arial Black", sans-serif; font-weight: bold; line-height: 1.1; width: max-content; padding: 0 .15em; color: transparent; background-clip: text; -webkit-background-clip: text; }
+.regenbogen { font-size: 11vw; background-image: linear-gradient(90deg, red, orange, yellow, lime, blue, purple); transform: skewY(-4deg) scaleY(1.4); filter: drop-shadow(5px 5px 0 silver); }
+.blau { font-size: 9vw; margin: 30px 0 10px 45%; background-image: linear-gradient(#00f, #9cf); transform: skewX(-25deg); filter: drop-shadow(4px 4px 0 black); }
+.orange { font-size: 8vw; margin: 10px 0 20px; background-image: linear-gradient(yellow, red); transform: scaleY(1.6) rotate(2deg); filter: drop-shadow(4px 4px 0 #630); }
+
+.popup { position: fixed; width: 24vw; background: silver; border: 3px outset white; font: 1.5vw Arial, sans-serif; }
+.popup b { display: block; background: navy; color: white; padding: 3px; }
+.popup b button { float: right; }
+.popup p { margin: 20px 10px; }
+.popup center { padding-bottom: 12px; }
+.popup button { font-size: 1.2vw; }
