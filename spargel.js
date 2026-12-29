@@ -209,72 +209,22 @@ function michmichZeigen(name) {
 michmich();
 setInterval(michmich, 60000); // jede minute schauen, ob eine neue stunde ist
 
-// videos: wenn die datei im ordner videos/ liegt, einfach die in dauerschleife. sonst youtube
-var ohneDatei = [];
+// videos: wenn die datei im ordner videos/ liegt, einfach die in dauerschleife. sonst (online) youtube ganz normal
 document.querySelectorAll("#videos > [data-datei]").forEach(function (kasten) {
   var v = document.createElement("video");
   v.muted = v.loop = v.autoplay = v.playsInline = true;
   v.onerror = function () {
-    v.remove();
-    ohneDatei.push(kasten);
-    if (window.YT && YT.Player) return youtube(kasten);
-    if (ohneDatei.length > 1) return; // api laedt schon
-    var s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    document.body.appendChild(s);
+    var id = kasten.dataset.video, y = document.createElement("iframe");
+    y.title = "YouTube-Video";
+    y.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    y.referrerPolicy = "strict-origin-when-cross-origin"; // ohne referrer spielt youtube nicht
+    // autoplay geht nur ohne ton, loop nur mit playlist
+    y.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id;
+    v.replaceWith(y);
   };
   v.src = kasten.dataset.datei;
   kasten.appendChild(v);
 });
-function onYouTubeIframeAPIReady() { ohneDatei.forEach(youtube); }
-
-// youtube zeigt bei jedem start 4 sekunden lang seine knoepfe. deshalb gibt es jedes video doppelt:
-// waehrend das eine laeuft, startet das andere unsichtbar und ganz langsam, bis die knoepfe weg sind.
-// dann wird umgeschaltet.
-var VORLAUF = 6;       // so viele sekunden vor schluss faengt das andere an
-var KNOEPFE_WEG = 5000; // millisekunden
-
-function youtube(kasten) {
-  var player = [], bereit = 0, dran = -1, naechster = -1, seit = 0;
-
-  function anlaufen(i) {
-    naechster = i; seit = 0;
-    player[i].seekTo(0, true);
-    player[i].setPlaybackRate(0.25);
-    player[i].playVideo();
-  }
-  function umschalten() {
-    var alt = dran;
-    dran = naechster; naechster = -1;
-    player[dran].setPlaybackRate(1);
-    player[dran].getIframe().className = "an";
-    if (alt >= 0) { player[alt].getIframe().className = ""; player[alt].pauseVideo(); }
-  }
-  function schauen() {
-    if (naechster >= 0) {
-      if (!seit && player[naechster].getPlayerState() == 1) seit = Date.now();
-    }
-    var fertig = seit && Date.now() - seit > KNOEPFE_WEG;
-    if (dran < 0) { if (fertig) umschalten(); return; }
-    var rest = player[dran].getDuration() - player[dran].getCurrentTime();
-    if (naechster < 0 && rest < VORLAUF) anlaufen(1 - dran);
-    else if (naechster >= 0 && rest < 0.4 && fertig) umschalten();
-    else if (player[dran].getPlayerState() == 0) player[dran].seekTo(0, true); // notfall: internet zu lahm
-  }
-
-  [0, 1].forEach(function (i) {
-    var platz = document.createElement("div");
-    kasten.appendChild(platz);
-    player[i] = new YT.Player(platz, {
-      videoId: kasten.dataset.video,
-      playerVars: { controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3 },
-      events: { onReady: function () {
-        player[i].mute();
-        if (++bereit == 2) { anlaufen(0); setInterval(schauen, 50); }
-      } }
-    });
-  });
-}
 
 // countdown mit klappanzeige wie am bahnhof
 document.getElementById("countdown").innerHTML = "<div class='titel'></div>" +

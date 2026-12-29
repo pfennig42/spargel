@@ -35,10 +35,7 @@ body { margin: 0; overflow: hidden; display: flex; flex-direction: column; backg
 #videos > div { width: calc(100vw - var(--michmich)); aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: black; }
 #michmich img { width: 100%; height: 100%; display: block; object-fit: contain; }
 #michmich h2 { position: absolute; left: 0; right: 0; bottom: 2.5vw; margin: 0 auto; font-size: 3.5vw; }
-#videos video { width: 100%; height: 100%; display: block; }
-/* player ist oben und unten 200px zu hoch, da landet das youtube zeug (titel, knoepfe) und wird abgeschnitten */
-#videos iframe { position: absolute; left: 0; top: -200px; width: 100%; height: calc(100% + 400px); border: 0; opacity: 0; }
-#videos iframe.an { opacity: 1; }
+#videos video, #videos iframe { width: 100%; height: 100%; display: block; border: 0; }
 
 #billie { position: fixed; right: 1vw; bottom: -4vh; display: flex; align-items: flex-start; transform: translateX(110%) rotate(25deg); transform-origin: bottom right; transition: transform 1s; visibility: hidden; }
 #billie.da { transform: rotate(-4deg); visibility: visible; }
