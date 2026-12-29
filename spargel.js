@@ -112,10 +112,18 @@ var news = [
   "Morgenstund hat Spargel im Mund",
   "Es ist noch kein Spargel vom Himmel gefallen",
   "Spargel. Weil ich es mir wert bin.",
-  "Spargel verleiht Flügel",
-  "Single, weiß, 22cm, sucht Topping",
+  "Spargel verleiht Flüüüügel",
+  "Single, weiß, 22cm, suche heiße Soße",
   "'Ich kann mich nicht erinnern' - Olaf Scholz über sein Spargexzess von gestern",
   "Boris Pistorius verlangt Spargelpflicht für alle jungen Männer",
+  "was sich neckt, das spargelt sich",
+  "spargel aller Länder vereinigt euch!",
+  "Billie Spargel: Kein Spargel für Faschisten!",
+  "Beziehungsprobleme? Experten empfehlen Spargeltherapie",
+  "Ratgeber: Auch Hunde dürfen Spargel essen!",
+  "Sport: 1. FC Spargel gewinnt gegen 2. FC Sellerie",
+  "Die geheime Zutat: Spargel",
+  "Und Billie sprach: Das ist mein Leib!"
 
 ];
 

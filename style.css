@@ -13,6 +13,9 @@ body { margin: 0; overflow: hidden; display: flex; flex-direction: column; backg
 @keyframes laufen { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100%)); } }
 #oben h1 { font-size: min(8vw, 14vh); margin: 0; }
 
+/* qr-code mit billie spargel in der mitte, liegt rechts, der schriftzug laeuft drueber */
+#qr { position: absolute; right: 1vw; top: 50%; transform: translateY(-50%); height: min(16vw, 90%); }
+
 /* klappanzeige links, direkt ueber dem michmich. so breit wie das michmich und so hoch, dass links und rechts oben buendig sind */
 #countdown { position: fixed; left: 0; bottom: calc(var(--michmich) * 9 / 16); background: #222; color: white; padding: .3em .4em; font: calc(var(--michmich) / 14.8) Arial, Helvetica, sans-serif; width: var(--michmich); height: calc((100vw - 2 * var(--michmich)) * 9 / 16); box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: .35em; }
 #countdown .titel { align-self: center; font-size: .6em; width: min-content; text-align: right; }
@@ -64,6 +67,7 @@ body { margin: 0; overflow: hidden; display: flex; flex-direction: column; backg
   #oben { flex-direction: column; align-items: flex-start; }
   #laeufer { margin: auto 0; }
   #oben h1 { font-size: min(18vw, 7.5vh, 12vh - 8vw); width: min-content; }
+  #qr { display: none; } /* wer am handy ist, ist schon da */
   #countdown { position: static; height: auto; flex: none; }
   #videos { flex-direction: column; }
   #videos > div, #videos > div:first-child { width: 100vw; height: min(56.25vw, 29vh); aspect-ratio: auto; }
@@ -79,6 +83,7 @@ body { margin: 0; overflow: hidden; display: flex; flex-direction: column; backg
 /* handy quer: wie am fernseher, nur nicht breiter als die hoehe hergibt. popups und billie groesser zum tippen */
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --breit: min(100vw, 205vh); --michmich: calc(var(--breit) * .42); }
+  #qr { display: none; }
   #countdown { left: calc((100vw - var(--breit)) / 2); height: calc((var(--breit) - 2 * var(--michmich)) * 9 / 16); }
   #videos { justify-content: center; }
   #videos > div:last-child { width: calc(var(--breit) - var(--michmich)); }
