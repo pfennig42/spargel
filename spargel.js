@@ -10,7 +10,7 @@ var news = [
   "darfs noch ein spargel mehr sein?",
   "innerhalb von 3 Tagen verbrauchen",
   "schmeckt besser mit Freund:innen",
-  "Skandal: Speisesalz in konservierten spargel entdeckt",
+  "Skandal: Speisesalz in konserviertem spargel entdeckt",
   "Spargel: Wesen identifiziert sich mit Stangengemüse",
   "Schon gewusst: kirschen rot - spargel tot",
   "das weiße Gold",
@@ -25,7 +25,51 @@ var news = [
   "Warum liegt hier eigentlich Spargel rum?",
   "Spargel gegen Schlafprobleme? Neue Studie macht Hoffnung!",
   "Die Erfahrung zeigt: Spargel macht glücklich!",
-  "Spargelexport schließt Haushaltslücke"
+  "Spargelexport schließt Haushaltslücke",
+  "Papst verkündet: 'asparagus sancti!'",
+  "Günter Jauch empfiehlt: Spargel slushie!",
+  "Ist das ein Spargel oder freust du dich mich zu sehen?",
+  "Mit saft? Mit Saft!",
+  "Der muss stinken!",
+  "Free Spargelstine!",
+  "Abgestochen und trotzdem da: Brusler Spargelantifa!",
+  "Spargel und Korn bringt uns nach vorn!",
+  "Auch die Brigitte empfiehlt Spargel",
+  "Hit my spargel one more time",
+  "Asparagus as a Service (AaaS) für nur 9,99€!*",
+  "*terms and conditions may apply",
+  "Wenn Sie einen Spargel essen sind sie in 10 min da!",
+  "ETFs waren gestern: Gebrauchtwarenhändler C.L. investiert in Spargel",
+  "Um BIP-Beitrag zu würdigen: Neue Bundesfarben sind Weiß-Grün-Schwarz",
+  "Neue Gerüchte um Merz' Vermögen: Hat er gespargelt?",
+  "Eskaliert der Konflikt? Ist der Anfang oben oder unten?",
+  "Spargel ist mein zweiter Vorname",
+  "Ist spitz und macht spitz: Spargel erhöht die Potenz",
+  "Spargel royale: Wenn sie keinen Kuchen haben sollen sie halt Spargel essen!",
+  "Ist unser Geld noch sicher? Die Spargelblase ist geplatzt!",
+  "Das 0. Gebot: Du solltst den Spagel ehren",
+  "Weihrauch, Myrre und Spargel",
+  "Übrigens: Billie Eilish und Bille Spargel sind keine Geschwister",
+  "Landwirtschaftsminister entrüstet: 'Einige meiner besten Freunde sind Spargel!'",
+  "Ist er auferstanden? Spargel am 3. Tag am Besten.",
+  "Neues Heilmittel gegen Welthunger? Könnte Spargel helfen?",
+  "Der Spargeltrick: Wie du mit diesem einfachen Mittel reich wirst!",
+  "Hat er den langen Lulatsch nicht erkannt? Rentner fällt auf Spargeltrick rein",
+  "Schaft oder Knospe: Konflikt eskaliert!",
+  "Zwei Enden in Sicht? Der Konflikt wird heißer gekocht als er gegessen wird",
+  "Um 16 Jahre vertan? Jahr des Spargels steht bevor!",
+  "Polizei konfisziert Milliardenfund: Bruchsaler Polizei gelingt coup",
+  "Großes Spargelfest: Die Bruchsaler Polizei lädt zum Benefizessen",
+  "Mit Spargel zu mehr Selbstliebe",
+  "Niemand hat die Absicht einen Spargel zu pflanzen",
+  "Mr. Gorbartschow: Tear down this spargel!",
+  "Spargel-Sirup: Könnte dieses Startup aus Bruchsal Einhorn werden?",
+  "Ein Schnapper: mit Code 'Spargel15' zum Glück",
+  "Neuer Geschmack von Holy: Spargel",
+  "Bibelforscher entsetzt: Baum der Erkenntnis trug wohl Spargel statt Äpfel",
+  "Heißer Spargel in deiner Nähe...",
+  "Wo gestochen wird fällt Spargel!",
+
 ];
 
 // spargelsaison: [monat, tag]. der anfang ist nur ungefaehr, haengt vom wetter ab
@@ -52,7 +96,7 @@ var popups = [
   ["Fehler", "Kein Spargel gefunden. Bitte Spargel einlegen."],
   ["GEWONNEN!!!", "Sie haben 1 Spargel gewonnen"],
   ["spargel.exe", "Möchten Sie wirklich Spargel?"],
-  ["Jens Maul", "Spargeltee ist fertig"],
+  ["michmich der Stunde", "Spargeltee ist fertig"],
   ["Adapter", "Dank des Spargels"],
   ["Achtung", "Spargel selber stechen"]
 ];
@@ -125,9 +169,49 @@ function billieWartet() {
 }
 billieWartet();
 
+// michmich der stunde: zeigt die bilder aus dem ordner der reihe nach (nach dateiname), zur vollen stunde
+// kommt das naechste, nach dem letzten geht es von vorne los. die liste kommt vom python server
+var MICHMICH = "bilder/michmich/";
+var michmichGezeigt;
+function michmich() {
+  fetch(MICHMICH, { cache: "no-store" }).then(function (r) {
+    if (!r.ok) throw new Error("ordner fehlt: " + MICHMICH);
+    return r.text();
+  }).then(function (html) {
+    var bilder = Array.from(html.matchAll(/href="([^"\/?]+\.(?:png|jpe?g|gif|webp))"/gi), function (m) { return decodeURIComponent(m[1]); });
+    function vergleich(a, b) { return a.localeCompare(b, "de", { numeric: true }); } // 2 kommt vor 10
+    bilder.sort(vergleich);
+    if (!bilder.length) return;
+    // gemerkt wird im browser, damit neu laden nichts weiterschaltet
+    var stunde = Math.floor(Date.now() / 3600000);
+    var merk = JSON.parse(localStorage.getItem("michmich") || "{}");
+    if (merk.stunde != stunde || !bilder.includes(merk.name)) {
+      var weiter = merk.name && bilder.find(function (b) { return vergleich(b, merk.name) > 0; });
+      merk = { name: weiter || bilder[0], stunde: stunde };
+      localStorage.setItem("michmich", JSON.stringify(merk));
+    }
+    if (merk.name != michmichGezeigt) michmichZeigen(merk.name);
+  }).catch(console.error);
+}
+function michmichZeigen(name) {
+  var bild = new Image();
+  // erst tauschen, wenn das neue fertig geladen ist
+  bild.onload = function () {
+    var kasten = document.getElementById("michmich"), alt = kasten.querySelector("img");
+    if (alt) alt.remove();
+    kasten.prepend(bild);
+    michmichGezeigt = name;
+  };
+  // kaputtes bild: in einer minute kommt das naechste dran
+  bild.onerror = function () { localStorage.setItem("michmich", JSON.stringify({ name: name, stunde: 0 })); };
+  bild.src = MICHMICH + encodeURIComponent(name) + "?" + Date.now(); // sonst kommt das alte aus dem cache
+}
+michmich();
+setInterval(michmich, 60000); // jede minute schauen, ob eine neue stunde ist
+
 // videos: wenn die datei im ordner videos/ liegt, einfach die in dauerschleife. sonst youtube
 var ohneDatei = [];
-document.querySelectorAll("#videos > div").forEach(function (kasten) {
+document.querySelectorAll("#videos > [data-datei]").forEach(function (kasten) {
   var v = document.createElement("video");
   v.muted = v.loop = v.autoplay = v.playsInline = true;
   v.onerror = function () {
