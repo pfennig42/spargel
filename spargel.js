@@ -69,6 +69,53 @@ var news = [
   "Bibelforscher entsetzt: Baum der Erkenntnis trug wohl Spargel statt Äpfel",
   "Heißer Spargel in deiner Nähe...",
   "Wo gestochen wird fällt Spargel!",
+  "Gerüchte um Bundespräsidentenwahl: Wird es dieser Spargel?",
+  "'Wir schaffen das!' ~ Angela Merkel am Spargelbuffet",
+  "'Doppelwumms!' - Olaf Scholz kann sich nicht zwischen Spargeltypen entscheiden",
+  "'Dornige chancen' - Christian Lindner spricht über seine Spargelabenteuer",
+
+    // Politik & Geschichte
+  "Ich bin ein Spargel! ~ JFK",
+  "'Das ist nach meiner Kenntnis... sofort, unverzüglich' - Schabowski auf die Frage, wann es Spargel gibt",
+  "Wir sind das Gemüse!",
+  "Veni, vidi, Spargel",
+  "Ich denke, also bin ich Spargel",
+  "Spargelbremse gelockert: Bundestag beschließt Sondervermögen Hollandaise",
+  "Koalition zerbrochen: Grün und Weiß konnten sich nicht einigen",
+  "Bruchsal erklärt Unabhängigkeit: Spargel wird Landeswährung",
+
+  // Eilmeldungen
+  "+++ EILMELDUNG: Spargel +++",
+  "Mann schält Spargel von unten nach oben: Nachbarn fassungslos",
+  "Schwetzingen behauptet, Spargelhauptstadt zu sein: Bruchsal bestellt Botschafter ein",
+  "Studie: 9 von 10 Spargeln empfehlen Spargel",
+  "Stiftung Warentest: Spargel (1,0), alles andere (mangelhaft)",
+
+  // Tech
+  "Have you tried turning the Spargel off and on again?",
+  "Error 418: I'm a Spargel",
+  "sudo apt install spargel",
+  "Works on my Spargel",
+  "Bitte wählen Sie alle Bilder mit Spargel aus",
+  "Ihr Spargel läuft in 3 Tagen ab. Jetzt verlängern!",
+
+  // Popkultur
+  "Möge der Spargel mit dir sein",
+  "Luke, ich bin dein Spargel",
+  "Ein Spargel, sie zu knechten",
+  "Spargel oder nicht Spargel, das ist nicht die Frage",
+  "Never gonna spargel you not up",
+
+  // Sprichwörter & Werbung
+  "Wer anderen eine Grube gräbt, findet Spargel",
+  "Lieber den Spargel in der Hand als die Hollandaise auf dem Dach",
+  "Morgenstund hat Spargel im Mund",
+  "Es ist noch kein Spargel vom Himmel gefallen",
+  "Spargel. Weil ich es mir wert bin.",
+  "Spargel verleiht Flügel",
+  "Single, weiß, 22cm, sucht Topping",
+  "'Ich kann mich nicht erinnern' - Olaf Scholz über sein Spargexzess von gestern",
+  "Boris Pistorius verlangt Spargelpflicht für alle jungen Männer",
 
 ];
 
@@ -80,12 +127,25 @@ var SAISON_ENDE = [6, 24]; // johannistag, letzter tag
 var billie = [
   ["Möchten Sie Spargel?", "Ja", "Auch ja"],
   ["Sie scheinen einen Brief zu schreiben. Möchten Sie stattdessen Spargel?", "Spargel", "Brief über Spargel"],
-  ["Sie haben seit 5 Minuten keinen Spargel gegessen. Ist alles in Ordnung?", "Nein"],
+  ["Sie haben seit 5 Minuten keinen Spargel gegessen. Ist alles in Ordnung?", "Nein", "Spargel"],
   ["Weiß oder grün?", "Weiß", "Grün", "Weiß nicht"],
   ["Soll ich den Spargel schälen?", "Ja", "Später erinnern"],
   ["Hallo! Ich bin Billie Spargel. Kann ich helfen?", "Nein", "Mit Spargel"],
   ["Wussten Sie schon? Spargel.", "OK"],
-  ["Möchten Sie Ihren Spargel speichern?", "Speichern", "Aufessen"]
+  ["Möchten Sie Ihren Spargel speichern?", "Speichern", "Aufessen"],
+  ["Diese Website verwendet Spargel.", "Alle akzeptieren", "Nur notwendige Spargel"],
+  ["Sie haben Ihren Teller nicht aufgegessen. Trotzdem beenden?", "Weiteressen", "Nachschlag"],
+  ["Hollandaise dazu?", "Ja", "Viel", "Mehr"],
+  ["Ich habe Ihre Festplatte aufgeräumt. Jetzt ist Platz für Spargel.", "Danke", "Meine Fotos?!"],
+  ["Wie zufrieden sind Sie mit Ihrem Spargel?", "Sehr", "Sehr sehr", "Ich weine vor Glück"],
+  ["Ist das hier noch Spargel oder schon Liebe?", "Spargel", "Liebe", "Wo ist der Unterschied?"],
+  ["Passwort vergessen? Es ist Spargel.", "Pssst!", "Passwort in Spargel ändern"],
+  ["Sie sehen heute sehr stangenförmig aus.", "Danke", "Du auch"],
+  ["Darf ich Ihren Standort verwenden? Ich suche den nächsten Spargelstand.", "Erlauben", "Ich komme mit"],
+  ["Nein, ich bin nicht mit Billie Eilish verwandt.", "Schade", "Autogramm?"],
+  ["Haben Sie heute schon auf der Toilette an mich gedacht?", "Ja", "Leider ja"],
+  ["Ich wurde heute Morgen gestochen. Mir geht es gut.", "Gute Besserung", "Wasser aufsetzen"],
+  ["Warum schauen Sie mich so an? Haben Sie Hunger?", "Nein", "Topf holen"]
 ];
 var BILLIE_MIN = 0.5, BILLIE_MAX = 2; // minuten zwischen den besuchen
 var BILLIE_DA = 12;                 // sekunden bis er wieder geht
@@ -98,7 +158,22 @@ var popups = [
   ["spargel.exe", "Möchten Sie wirklich Spargel?"],
   ["michmich der Stunde", "Spargeltee ist fertig"],
   ["Adapter", "Dank des Spargels"],
-  ["Achtung", "Spargel selber stechen"]
+  ["Achtung", "Spargel selber stechen"],
+  ["Windows", "Spargel wird installiert... 3 von 500 Gramm"],
+  ["Update verfügbar", "Spargel 2.0 ist da. Ihr Topf wird in 5 Minuten neu gestartet."],
+  ["Virenscanner", "1 Spargel gefunden. Er wurde in Hollandaise verschoben."],
+  ["Schwerer Ausnahmefehler", "Der Spargel ist holzig"],
+  ["Speicher voll", "Bitte essen Sie einen Spargel, um Platz zu schaffen"],
+  ["Drucker", "Spargelstau in Fach 2"],
+  ["Sie haben Post!", "Betreff: Spargel"],
+  ["Heiße Stangen", "3 Spargel in Bruchsal wollen dich kennenlernen"],
+  ["Glückwunsch!", "Sie sind der 1.000.000ste Spargel!"],
+  ["Akku schwach", "Bitte Spargel anschließen"],
+  ["Papierkorb", "Möchten Sie die Spargelschalen wirklich löschen? Daraus kann man noch Suppe machen!"],
+  ["Spargel-Abo", "Ihr Probe-Spargel endet heute. Danach 2 kg pro Woche."],
+  ["Sicherheitshinweis", "Ihr Spargel ist ungeschält mit dem Internet verbunden"],
+  ["Hinweis", "Dieser Hinweis ist aus Spargel"],
+  ["Kein Fehler", "Alles in Ordnung. Es gibt Spargel."]
 ];
 var PAUSE_MIN = 2, PAUSE_MAX = 4; // minuten zwischen den popups
 var OFFEN = 12;                   // sekunden bis es von allein zugeht
@@ -119,10 +194,11 @@ function popup() {
   var d = document.createElement("div");
   d.className = "popup";
   d.innerHTML = "<b><button aria-label='zu'>X</button>" + p[0] + "</b><p>" + p[1] + "</p><center><button>OK</button></center>";
-  d.style.left = Math.random() * innerWidth * .75 + "px";
-  d.style.top = Math.random() * innerHeight * .7 + "px";
   d.onclick = function (e) { if (e.target.tagName == "BUTTON") d.remove(); };
   document.body.appendChild(d);
+  // erst jetzt ist bekannt, wie gross es ist. so bleibt es immer ganz auf dem bildschirm
+  d.style.left = Math.random() * (innerWidth - d.offsetWidth) + "px";
+  d.style.top = Math.random() * (innerHeight - d.offsetHeight) + "px";
   setTimeout(function () { d.remove(); }, OFFEN * 1000);
   naechstes();
 }
@@ -133,7 +209,7 @@ function naechstes() {
 naechstes();
 
 // newsticker: text so oft wiederholen, bis nie eine luecke entsteht
-var TEMPO = 0.12; // bildschirmbreiten pro sekunde
+var TEMPO = 0.12, TEMPO_HOCHKANT = 0.3; // bildschirmbreiten pro sekunde, am handy ist der bildschirm schmaler
 for (var i = news.length - 1; i > 0; i--) {
   var j = Math.floor(Math.random() * (i + 1)), x = news[i];
   news[i] = news[j]; news[j] = x;
@@ -146,7 +222,7 @@ function tickerBauen() {
   teil.textContent = text;
   teil.textContent = text.repeat(Math.ceil(innerWidth / teil.offsetWidth));
   lauf.appendChild(teil.cloneNode(true));
-  lauf.style.animationDuration = teil.offsetWidth / (innerWidth * TEMPO) + "s";
+  lauf.style.animationDuration = teil.offsetWidth / (innerWidth * (innerHeight > innerWidth ? TEMPO_HOCHKANT : TEMPO)) + "s";
 }
 tickerBauen();
 addEventListener("resize", tickerBauen);

@@ -55,3 +55,36 @@ body { margin: 0; overflow: hidden; display: flex; flex-direction: column; backg
 .popup p { margin: 20px 10px; }
 .popup center { padding-bottom: 12px; }
 .popup button { font-size: 1.2vw; }
+
+/* handy hochkant: alles untereinander, passt immer noch auf einen bildschirm */
+@media (orientation: portrait) {
+  :root { --michmich: 100vw; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  #ticker { font-size: 8vw; }
+  #oben { flex-direction: column; align-items: flex-start; }
+  #laeufer { margin: auto 0; }
+  #oben h1 { font-size: min(18vw, 7.5vh, 12vh - 8vw); width: min-content; }
+  #countdown { position: static; height: auto; flex: none; }
+  #videos { flex-direction: column; }
+  #videos > div, #videos > div:first-child { width: 100vw; height: min(56.25vw, 29vh); aspect-ratio: auto; }
+  #michmich h2 { font-size: min(8vw, 4.5vh); bottom: 4vw; }
+
+  #billie img { height: 38vh; }
+  #blase { width: 50vw; padding: 2.5vw; font-size: 4.5vw; }
+  #blase button { padding: 2vw 0; }
+  .popup { width: 70vw; font-size: 4.5vw; }
+  .popup button { font-size: 4.5vw; min-width: 10vw; }
+}
+
+/* handy quer: wie am fernseher, nur nicht breiter als die hoehe hergibt. popups und billie groesser zum tippen */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --breit: min(100vw, 205vh); --michmich: calc(var(--breit) * .42); }
+  #countdown { left: calc((100vw - var(--breit)) / 2); height: calc((var(--breit) - 2 * var(--michmich)) * 9 / 16); }
+  #videos { justify-content: center; }
+  #videos > div:last-child { width: calc(var(--breit) - var(--michmich)); }
+  #billie img { height: 70vh; }
+  #blase { width: 32vw; font-size: 2.4vw; }
+  #blase button { padding: 1vw 0; }
+  .popup { width: 36vw; font-size: 2.4vw; }
+  .popup button { font-size: 2.4vw; min-width: 5vw; }
+}
