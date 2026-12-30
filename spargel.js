@@ -123,7 +123,10 @@ var news = [
   "Ratgeber: Auch Hunde dürfen Spargel essen!",
   "Sport: 1. FC Spargel gewinnt gegen 2. FC Sellerie",
   "Die geheime Zutat: Spargel",
-  "Und Billie sprach: Das ist mein Leib!"
+  "Und Billie sprach: Das ist mein Leib!",
+  "Jeden Anfang wohnt ein Spargel inne",
+  "1 Ei, 4 Zigaretten, 1 Ibuprofen, dazu ein Rosinenbrötchen mit Leberwurst und dann kommt Spargel ins Spiel.",
+  "Und was haben Sie da im Stutzen drin? Spargel. Bidde? Spargel!"
 
 ];
 
